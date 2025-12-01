@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <!-- 이 파일은 '캠퍼스 Match' 웹사이트의 사용자 만족도 조사를 위한 동적인 HTML 페이지입니다. -->
+    <!-- 목적: 사용자로부터 서비스에 대한 피드백을 수집하여 향후 개선 방향을 설정합니다. -->
+    <!-- 기능: 응답자 정보, 만족도, 의견 등을 입력받으며, 시각적 효과와 애니메이션을 통해 사용자 경험을 향상시킵니다. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>'캠퍼스 Match' 사용자 만족도 조사서</title>
+    <!-- Tailwind CSS CDN을 통해 스타일을 적용합니다. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 사용자 정의 스타일 추가 */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background: linear-gradient(135deg, #fffbeb 0%, #ffedd5 50%, #fed7aa 100%);
+        }
+        .survey-container {
+            max-width: 800px;
+            margin: auto;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .question-block {
+            opacity: 0; /* 애니메이션을 위해 초기에 숨김 */
+            transform: translateY(20px);
+        }
+        .question-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+        }
+        .option-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .option-label:hover {
+            background-color: #fffbeb;
+            transform: translateX(5px);
+        }
+        /* 라디오 및 체크박스 커스텀 색상 */
+        input[type="radio"]:checked,
+        input[type="checkbox"]:checked {
+            background-color: #f97316; /* Tailwind orange-500 */
+            border-color: #f97316;
+        }
+        input[type="radio"]:focus,
+        input[type="checkbox"]:focus {
+            --tw-ring-color: #fb923c; /* Tailwind orange-400 */
+        }
+        .info-box {
+            background-color: #fffbeb; /* amber-50 */
+            border-left: 4px solid #f59e0b; /* amber-500 */
+        }
+        /* 애니메이션 효과 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-amber-50 text-stone-800">
+
+    <div class="survey-container p-8 sm:p-12 my-10 rounded-xl shadow-2xl">
+
+        <!-- 배너 이미지 -->
+        <div class="mb-8 overflow-hidden rounded-lg shadow-md">
+            <img src="Banner.png" alt="캠퍼스 Match 설문조사 배너" class="w-full h-auto max-h-72 object-cover transition-transform duration-500 hover:scale-105">
+        </div>
+
+        <!-- 설문조사 제목 -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-orange-600">'캠퍼스 Match' 사용자 만족도 조사서</h1>
+        </header>
+
+        <hr class="my-6 border-amber-200">
+
+        <!-- 설문조사 안내문 -->
+        <section class="mb-8 prose max-w-none">
+            <h2 class="text-xl font-semibold text-stone-700">안녕하십니까?</h2>
+            <p>
+                저희는 <strong>전주대학교</strong> 컴퓨터공학과 <strong>'웹 프로그래밍'</strong> 수업을 듣고 있는 4조입니다.
+                저희 팀은 간단한 성향 분석 테스트를 통해 사용자에게 가장 적합한 교내 활동(공모전, 심리상담, 자격증, 공부법)을 추천해주는 <strong>교내 프로그램 추천 웹 사이트(캠퍼스 Match)</strong>를 개발했습니다.
+            </p>
+
+            <div class="mt-6 p-4 rounded-md info-box">
+                <h3 class="font-semibold text-lg text-amber-700">[설문 조사의 목적]</h3>
+                <p>본 설문은 저희가 개발한 웹사이트의 사용자 경험을 다각도로 파악하고, 여러분의 소중한 피드백을 바탕으로 서비스를 개선하여 더욱 유용한 교내 정보 플랫폼으로 발전시키기 위해 진행됩니다. 여러분의 솔직하고 성의 있는 답변은 저희 프로젝트의 완성도를 높이는 데에 큰 도움이 될 것입니다.</p>
+            </div>
+
+            <div class="mt-6 p-4 rounded-md info-box">
+                <h3 class="font-semibold text-lg text-amber-700">[개인정보 수집 및 이용 안내]</h3>
+                <p>본 조사를 통해 수집되는 정보(학년, 전공 계열 등)는 개인을 식별할 수 없는 형태로 통계 분석 목적으로만 사용됩니다. 수집된 모든 정보는 <strong>「개인정보 보호법」 제15조(개인정보의 수집·이용) 및 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」</strong>에 따라 안전하게 처리되며, 아래의 원칙을 준수할 것을 약속드립니다.</p>
+                <ol class="list-decimal list-inside mt-2">
+                    <li><strong>수집 목적:</strong> 웹사이트 기능 개선 및 사용자 경험 분석을 위한 통계 자료 생성</li>
+                    <li><strong>처리 및 보유 기간:</strong> 설문 조사 종료 후 통계 분석이 완료되는 즉시 파기</li>
+                    <li><strong>제3자 제공:</strong> 수집된 정보는 법령에 근거한 경우를 제외하고, 응답자의 동의 없이 외부에 공개되거나 제3자에게 제공되지 않습니다.</li>
+                </ol>
+            </div>
+            <p class="mt-6">설문에 참여해주셔서 대단히 감사합니다.</p>
+        </section>
+
+        <hr class="my-8 border-amber-200">
+
+        <!-- 설문조사 폼 시작 -->
+        <form id="surveyForm">
+            <!-- Part 1: 응답자 기본 정보 -->
+            <div class="part-1">
+                <h3 class="text-2xl font-bold mb-2 text-stone-700">Part 1. 응답자 기본 정보</h3>
+                <p class="text-gray-600 mb-6">응답자의 특성을 파악하여 어떤 사용자가 저희 서비스를 어떻게 생각하는지 분석하기 위한 문항입니다.</p>
+
+                <!-- 질문 1: 학년 -->
+                <div class="question-block">
+                    <p class="question-title">1. 귀하의 학년은 어떻게 되십니까?</p>
+                    <div class="space-y-1">
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="grade" value="1" class="mr-3 h-4 w-4"> 1학년</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="grade" value="2" class="mr-3 h-4 w-4"> 2학년</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="grade" value="3" class="mr-3 h-4 w-4"> 3학년</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="grade" value="4" class="mr-3 h-4 w-4"> 4학년</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="grade" value="5" class="mr-3 h-4 w-4"> 5학년</label>
+                        <div class="flex items-center option-label p-2 rounded-md">
+                            <input type="radio" name="grade" value="other" class="mr-3 h-4 w-4"><span class="mr-2">기타:</span>
+                            <input type="text" name="grade_other" class="border rounded p-1 flex-grow border-amber-300 focus:ring-orange-400 focus:border-orange-400">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 질문 2: 소속 -->
+                <div class="question-block">
+                    <p class="question-title">2. 귀하의 소속(전공)은 어느 계열에 속하십니까?</p>
+                     <div class="space-y-1">
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="major" value="humanities" class="mr-3 h-4 w-4"> 인문/사회계열</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="major" value="science" class="mr-3 h-4 w-4"> 자연/공학계열</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="major" value="arts" class="mr-3 h-4 w-4"> 예체능계열</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="major" value="medical" class="mr-3 h-4 w-4"> 의약학계열</label>
+                        <div class="flex items-center option-label p-2 rounded-md">
+                           <input type="radio" name="major" value="other" class="mr-3 h-4 w-4"><span class="mr-2">기타:</span>
+                           <input type="text" name="major_other" class="border rounded p-1 flex-grow border-amber-300 focus:ring-orange-400 focus:border-orange-400">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-8 border-amber-200">
+
+            <!-- Part 2: 웹사이트 종합 만족도 평가 -->
+            <div class="part-2">
+                <h3 class="text-2xl font-bold mb-2 text-stone-700">Part 2. 웹사이트 종합 만족도 평가</h3>
+                <p class="text-gray-600 mb-6">이 부분은 웹사이트의 사용 경험, 추천 결과, 개선점에 대한 종합적인 의견을 파악하기 위한 문항입니다.</p>
+
+                <!-- 질문 3: 전반적인 경험 만족도 -->
+                <div class="question-block">
+                    <p class="question-title">3. 본 웹사이트의 전반적인 경험에 대해 얼마나 만족하십니까?</p>
+                    <div class="space-y-1">
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="satisfaction" value="very_satisfied" class="mr-3 h-4 w-4"> 매우 만족</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="satisfaction" value="satisfied" class="mr-3 h-4 w-4"> 만족</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="satisfaction" value="dissatisfied" class="mr-3 h-4 w-4"> 불만족</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="satisfaction" value="very_dissatisfied" class="mr-3 h-4 w-4"> 매우 불만족</label>
+                    </div>
+                </div>
+                
+                <!-- 질문 4: 불만족 이유 -->
+                <div class="question-block">
+                    <p class="question-title">4. 위 3번 문항에서 '불만족' 또는 '매우 불만족'을 선택하셨다면, 그 이유는 무엇인가요?</p>
+                    <textarea name="dissatisfaction_reason" rows="4" class="w-full border rounded p-2 border-amber-300 focus:ring-orange-400 focus:border-orange-400 transition" placeholder="자세한 이유를 알려주시면 서비스 개선에 큰 도움이 됩니다."></textarea>
+                </div>
+
+                <!-- 질문 5: 긍정적인 점 -->
+                <div class="question-block">
+                    <p class="question-title">5. 웹사이트를 이용하시면서 어떤 점이 긍정적이었나요? (다중선택 가능)</p>
+                     <div class="space-y-1">
+                        <label class="option-label p-2 rounded-md"><input type="checkbox" name="positive_points" value="test_questions" class="mr-3 h-4 w-4 rounded"> 흥미로운 심리 테스트 질문</label>
+                        <label class="option-label p-2 rounded-md"><input type="checkbox" name="positive_points" value="ux_ui" class="mr-3 h-4 w-4 rounded"> 직관적이고 편리한 이용 과정</label>
+                        <label class="option-label p-2 rounded-md"><input type="checkbox" name="positive_points" value="design" class="mr-3 h-4 w-4 rounded"> 깔끔하고 보기 좋은 디자인</label>
+                        <label class="option-label p-2 rounded-md"><input type="checkbox" name="positive_points" value="result_accuracy" class="mr-3 h-4 w-4 rounded"> 나의 성향을 잘 반영한 추천 결과</label>
+                        <label class="option-label p-2 rounded-md"><input type="checkbox" name="positive_points" value="usefulness" class="mr-3 h-4 w-4 rounded"> 교내 활동 선택에 도움이 되는 유용성</label>
+                        <div class="flex items-center option-label p-2 rounded-md">
+                             <input type="checkbox" name="positive_points" value="other" class="mr-3 h-4 w-4 rounded"><span class="mr-2">기타:</span>
+                             <input type="text" name="positive_points_other" class="border rounded p-1 flex-grow border-amber-300 focus:ring-orange-400 focus:border-orange-400">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 질문 6: 추천 결과 도움 여부 -->
+                <div class="question-block">
+                    <p class="question-title">6. 추천받은 교내 프로그램 카테고리가 본인에게 도움이 될 것이라고 생각하십니까?</p>
+                    <div class="space-y-1">
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="helpfulness" value="very_helpful" class="mr-3 h-4 w-4"> 매우 그렇다</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="helpfulness" value="helpful" class="mr-3 h-4 w-4"> 그렇다</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="helpfulness" value="not_helpful" class="mr-3 h-4 w-4"> 아니다</label>
+                        <label class="option-label p-2 rounded-md"><input type="radio" name="helpfulness" value="not_at_all_helpful" class="mr-3 h-4 w-4"> 전혀 아니다</label>
+                    </div>
+                </div>
+
+                <!-- 질문 7: 개선점 제안 -->
+                <div class="question-block">
+                    <p class="question-title">7. 서비스 개선을 위해 추가되었으면 하는 기능이나 아이디어가 있다면 자유롭게 작성해 주세요.</p>
+                    <textarea name="improvement_ideas" rows="4" class="w-full border rounded p-2 border-amber-300 focus:ring-orange-400 focus:border-orange-400 transition" placeholder="어떤 아이디어든 환영합니다!"></textarea>
+                </div>
+            </div>
+
+            <!-- 제출 버튼 -->
+            <div class="text-center mt-10">
+                <button id="submitBtn" type="submit" class="bg-orange-500 text-white font-bold py-3 px-8 rounded-lg hover:bg-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center mx-auto">
+                    <span class="btn-text">설문 완료 및 제출하기</span>
+                    <svg class="animate-spin h-5 w-5 ml-3 text-white hidden btn-loader" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </div>
+        </form>
+        
+        <!-- 제출 완료 메시지 (초기에는 숨김) -->
+        <div id="thankYouMessage" class="hidden text-center mt-10 p-8 bg-orange-100 text-orange-800 rounded-lg">
+            <h2 class="text-2xl font-bold">소중한 의견 감사합니다!</h2>
+            <p class="mt-2">제출해주신 내용은 서비스 개선에 큰 도움이 될 것입니다.</p>
+        </div>
+    </div>
+
+    <script>
+        // 이 스크립트는 설문조사 폼의 제출 이벤트 처리 및 UI 애니메이션을 담당합니다.
+        document.addEventListener('DOMContentLoaded', () => {
+            // 질문 항목들이 순차적으로 나타나는 애니메이션을 적용합니다.
+            const questions = document.querySelectorAll('.question-block');
+            questions.forEach((question, index) => {
+                setTimeout(() => {
+                    question.classList.add('animate-fade-in-up');
+                }, index * 150); // 0.15초 간격으로 질문이 나타납니다.
+            });
+        });
+
+        const surveyForm = document.getElementById('surveyForm');
+        const thankYouMessage = document.getElementById('thankYouMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = submitBtn.querySelector('.btn-text');
+        const btnLoader = submitBtn.querySelector('.btn-loader');
+
+        surveyForm.addEventListener('submit', function(event) {
+            // 폼의 기본 제출 동작(페이지 새로고침)을 막습니다.
+            event.preventDefault();
+            
+            // 제출 버튼 로딩 상태로 변경
+            btnText.textContent = '📤 제출 중...';
+            btnLoader.classList.remove('hidden');
+            submitBtn.disabled = true;
+
+            // 2초 후, 제출 완료 처리 (실제 서버 통신을 시뮬레이션)
+            setTimeout(() => {
+                // 폼을 숨기고 감사 메시지를 표시합니다.
+                surveyForm.classList.add('hidden');
+                thankYouMessage.classList.remove('hidden');
+                thankYouMessage.classList.add('animate-fade-in-up'); // 감사 메시지에도 애니메이션 적용
+                
+                // 페이지 상단으로 스크롤하여 사용자가 메시지를 바로 볼 수 있게 합니다.
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 2000);
+        });
+
+        // '기타' 옵션 선택 시 텍스트 입력란에 자동으로 포커스를 주는 기능
+        document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(input => {
+            input.addEventListener('change', (event) => {
+                const parentLabel = event.target.closest('.option-label, .flex');
+                if (event.target.value === 'other') {
+                    const textInput = parentLabel.querySelector('input[type="text"]');
+                    if (textInput && event.target.checked) {
+                        textInput.focus();
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
